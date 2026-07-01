@@ -48,7 +48,7 @@ async function startServer() {
   // API Route for generating a custom project
   app.post("/api/generate-project", async (req, res) => {
     try {
-      const { phaseTitle, userInstructions } = req.body;
+      const { phaseTitle, userInstructions, pageContext } = req.body;
       
       const ai = new GoogleGenAI({
         apiKey: process.env.GEMINI_API_KEY,
@@ -59,7 +59,15 @@ async function startServer() {
         }
       });
 
-      const prompt = `Create a new hands-on project for the engineering phase "${phaseTitle}". The user requested: "${userInstructions || 'Surprise me with a relevant, challenging project.'}".`;
+      const prompt = `Create a new hands-on project for the engineering phase "${phaseTitle}". 
+The user requested: "${userInstructions || 'Surprise me with a relevant, challenging project.'}".
+
+Here is some context about the current curriculum and page state:
+<context>
+${pageContext || 'No context provided.'}
+</context>
+
+Ensure the project fits well with this context.`;
 
       const response = await ai.models.generateContent({
         model: "gemini-3.5-flash",

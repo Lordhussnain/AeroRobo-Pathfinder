@@ -149,10 +149,15 @@ export default function App() {
     
     setIsGeneratingProject(true);
     try {
+      const mainElement = document.querySelector('main');
+      const innerText = document.body.innerText.substring(0, 5000);
+      const domStructure = mainElement ? mainElement.innerHTML.substring(0, 5000) : '';
+      const pageContext = `TEXT:\n${innerText}\n\nDOM:\n${domStructure}`;
+      
       const response = await fetch('/api/generate-project', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({ phaseTitle, userInstructions: projectInstructions })
+        body: JSON.stringify({ phaseTitle, userInstructions: projectInstructions, pageContext })
       });
       const data = await response.json();
       if (response.ok && data.project) {
