@@ -1,0 +1,6 @@
+{
+  "name": "Robotics & Aerospace Engineering Roadmap",
+  "description": "An interactive, comprehensive learning path and progress tracker for mastering robotics, aerospace autonomy, and edge AI from scratch.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
